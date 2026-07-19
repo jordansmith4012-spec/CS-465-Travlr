@@ -1,9 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
-const travelController = require('../controllers/travel');
+const mainController = require('../controllers/main');
 
-router.get('/', travelController.travel);
-router.get('/travel', travelController.travel);
+router.get('/', mainController.index);
 
 module.exports = router;
