@@ -1,17 +1,34 @@
-var fs = require('fs');
+const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-var trips = JSON.parse(
-  fs.readFileSync('./data/trips.json', 'utf8')
-);
+const travel = async (req, res) => {
 
-/* GET travel view */
-const travel = (req, res) => {
-  res.render('travel', {
-    title: 'Travlr Getaways',
-    trips: trips
-  });
+    try {
+
+        const response = await fetch(tripsEndpoint);
+
+        const json = await response.json();
+
+        if (!Array.isArray(json)) {
+            return res.status(500).send('API lookup error');
+        }
+
+        if (json.length === 0) {
+            return res.status(404).send('No trips found');
+        }
+
+        res.render('travel', {
+            title: 'Travlr Getaways',
+            trips: json
+        });
+
+    } catch (err) {
+
+        res.status(500).send(err.message);
+
+    }
+
 };
 
 module.exports = {
-  travel
+    travel
 };
