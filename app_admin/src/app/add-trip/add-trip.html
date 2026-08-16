@@ -1,0 +1,82 @@
+<div class="container mt-4">
+  <div class="col-md-6 mx-auto">
+
+    <h2 class="mb-4">Add Trip</h2>
+
+    <div
+      *ngIf="message"
+      class="alert alert-warning">
+      {{ message }}
+    </div>
+
+    <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label">Code</label>
+        <input class="form-control" formControlName="code">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" formControlName="name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Length</label>
+        <input class="form-control" formControlName="length">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Start Date</label>
+        <input
+          type="date"
+          class="form-control"
+          formControlName="start">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Resort</label>
+        <input class="form-control" formControlName="resort">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Per Person</label>
+        <input
+          class="form-control"
+          formControlName="perPerson"
+          placeholder="$1099">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Image</label>
+        <input
+          class="form-control"
+          formControlName="image"
+          placeholder="reef1.jpg">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea
+          class="form-control"
+          rows="4"
+          formControlName="description">
+        </textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary me-2">
+        Save Trip
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="cancel()">
+        Cancel
+      </button>
+
+    </form>
+  </div>
+</div>
